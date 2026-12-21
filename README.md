@@ -1,16 +1,32 @@
 # Scientific computing · Theotokis Georgatos
 
-Two projects from my computational astrophysics work at Cardiff and Sheffield. The first tests how much information can be recovered from projected gas velocities. The second integrates gravitating particles and checks the result against an analytic orbit.
+Three projects from my astrophysics research at Cardiff and Sheffield explore how to infer a flow direction from projected gas velocities, measure stellar clustering and integrate gravitational orbits.
 
 ## 1 · Recovering the axis of a bipolar H II region
+
+### From FLASH snapshots to synthetic observations
+
+How much of a bipolar region’s shape can we see from a single viewing angle? I used the same simulated region to explore this question from several directions. Compare the first and last columns below. The two lobes become harder to distinguish as they overlap in projection. The lower row shows how the gas motion adds information that the outline alone can hide.
+
+![The same region viewed at 90°, 75°, 60° and 30°. Emission measure appears above the corresponding line-of-sight velocity maps.](bipolar/freefree/figure6.png)
+
+*Figure 6 from [Georgatos, Whitworth, Wünsch & Zavagno (2026)](https://arxiv.org/pdf/2607.28174#page=9). Each column shows the same instant, 0.15 Myr after the first OB star forms. The yellow lines mark the fitted dividing axes.*
+
+I wrote a Python pipeline that reads FLASH snapshots with yt, calculates the free–free emissivity of the ionised gas and integrates it along each line of sight. The original configuration covers **41 snapshots × 7 viewing angles = 287 maps**, each 300 × 300 pixels. MPI distributes viewing angles across processes, and each projection can use multiple threads.
+
+[Projection code](bipolar/freefree/project.py) · [Run the seven-angle demo](bipolar/freefree/README.md) · [Validation tests](bipolar/freefree/test_project.py)
+
+The paper shows emission measure and emission-measure-weighted velocities. The linked code produces bolometric free–free maps, which also depend on gas temperature. Use `--convention paper` for the viewing directions above. The velocity maps are a separate input to the analysis below.
+
+### Recovering the flow axis from velocity signs
 
 **Seven of nine snapshots gave a projected flow axis within 15° of horizontal.** The median absolute tilt was 11°. The two exceptions were snapshot 169 (+26°) and snapshot 171 (−21°).
 
 ![Simulated H II region at a 60° viewing angle. Snapshot 172 shows a blue and a red lobe, a fitted separator and a peak sign agreement of 88.1% at −14.5°.](bipolar/simulation/figure.png)
 
-*PhD simulation · 60° viewing angle · nine 300 × 300 map pairs, snapshots 169–177.*
+*PhD simulation · 60° in the original script convention · nine 300 × 300 map pairs, snapshots 169–177.*
 
-I used the line of sight velocity maps a to select pixels and compared the sign of each line-of-sight velocity residual with the pixel’s side of a trial dividing line. The pipeline scans 360 orientations and provides the best fitting line perpendicular to which the outflows expand. This can retrieve the collision axis. Based on this image, I proposed a method to retrieve the underlying morphology of an HII region, even if it is severely distorted by projection effects.
+I used the free–free map to select bright pixels. For each of 360 trial orientations, I compared the sign of each pixel’s line-of-sight velocity residual with the side of the dividing line it occupied. The line with the highest agreement estimates the boundary between the two lobes. Its perpendicular gives the projected flow axis.
 
 Panels A and B show snapshot 172, which had the highest agreement in the series. The dashed line separates the lobes. The fitted flow axis runs perpendicular to it, at −14.5° from horizontal. Panel C compares the sign scan with a robust velocity-plane fit across all nine snapshots.
 
@@ -74,7 +90,7 @@ python analyse.py --out outputs
 python -m unittest -v
 ```
 
-The demo uses seed 855 and writes a plot and a CSV. Compare your output with [the reference statistics](example/statistics.csv).
+The demo uses seed 855 and writes a plot and a CSV. Compare your output with [the reference statistics](stellar_mst/example/statistics.csv).
 
 ### Use your own data
 
@@ -86,9 +102,9 @@ Supply one or two whitespace-separated files with two columns per row, y and z i
 
 ### Implementation and limits
 
-- [mst.py](mst.py) preserves the Kruskal and union–find routines from my research script. Union by rank and path compression keep track of connected components. Sorting all candidate edges takes O(N² log N) time and storing them takes O(N²) memory.
-- [analyse.py](analyse.py) calculates the convex hull area A, total tree length L and mean distance d over distinct unordered pairs. For N points the normalised statistics are **m̄ = L / √(NA)** and **s̄ = d / √(A/π)**. Outlying points can strongly influence the hull area and both statistics.
-- [test_mst.py](test_mst.py) checks a known geometry, agreement with SciPy, invariance under transformations and invalid inputs.
+- [mst.py](stellar_mst/mst.py) preserves the Kruskal and union–find routines from my research script. Union by rank and path compression keep track of connected components. Sorting all candidate edges takes O(N² log N) time and storing them takes O(N²) memory.
+- [analyse.py](stellar_mst/analyse.py) calculates the convex hull area A, total tree length L and mean distance d over distinct unordered pairs. For N points the normalised statistics are **m̄ = L / √(NA)** and **s̄ = d / √(A/π)**. Outlying points can strongly influence the hull area and both statistics.
+- [test_mst.py](stellar_mst/test_mst.py) checks a known geometry, agreement with SciPy, invariance under transformations and invalid inputs.
 
 
 ## 3 · Direct gravitational N-body integration
@@ -107,4 +123,4 @@ make -C abm2 demo
 
 ## Project history
 
-The physical questions, original N-body solver and simulation analysis come from my research. The Python implementation of the axis methods was developed with AI assistance. The portfolio refactoring, controlled benchmark, documentation and automated tests were also AI-assisted. The synthetic demo starts at the map-analysis stage. It does not run FLASH or reconstruct the full radiative-transfer calculation.
+The physical questions, original N-body solver and simulation analysis come from my research. The Python implementation of the axis methods was developed with AI assistance. The portfolio refactoring, controlled benchmark, documentation and automated tests were also AI-assisted. The synthetic velocity benchmark starts at the map-analysis stage. It does not run FLASH or reconstruct the full radiative-transfer calculation.
