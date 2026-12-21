@@ -49,5 +49,3 @@ Supply one or two whitespace-separated files with two columns per row, y and z i
 - [mst.py](mst.py) preserves the Kruskal and union–find routines from my research script. Union by rank and path compression keep track of connected components. Sorting all candidate edges takes O(N² log N) time and storing them takes O(N²) memory.
 - [analyse.py](analyse.py) calculates the convex hull area A, total tree length L and mean distance d over distinct unordered pairs. For N points the normalised statistics are **m̄ = L / √(NA)** and **s̄ = d / √(A/π)**. Outlying points can strongly influence the hull area and both statistics.
 - [test_mst.py](test_mst.py) checks a known geometry, agreement with SciPy, invariance under transformations and invalid inputs.
-
-The command-line wrapper, synthetic example, tests and documentation were prepared with AI assistance for this portfolio.
