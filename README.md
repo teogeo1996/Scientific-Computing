@@ -10,7 +10,7 @@ Two projects from my computational astrophysics work at Cardiff and Sheffield. T
 
 *PhD simulation · 60° viewing angle · nine 300 × 300 map pairs, snapshots 169–177.*
 
-I used free–free emission to select pixels and compared the sign of each line-of-sight velocity residual with the pixel’s side of a trial dividing line. The pipeline scans 360 orientations without resampling the maps.
+I used the line of sight velocity maps a to select pixels and compared the sign of each line-of-sight velocity residual with the pixel’s side of a trial dividing line. The pipeline scans 360 orientations and provides the best fitting line perpendicular to which the outflows expand. This can retrieve the collision axis. Based on this image, I proposed a method to retrieve the underlying morphology of an HII region, even if it is severely distorted by projection effects.
 
 Panels A and B show snapshot 172, which had the highest agreement in the series. The dashed line separates the lobes. The fitted flow axis runs perpendicular to it, at −14.5° from horizontal. Panel C compares the sign scan with a robust velocity-plane fit across all nine snapshots.
 
