@@ -123,4 +123,4 @@ make -C abm2 demo
 
 ## Project history
 
-The physical questions, original N-body solver and simulation analysis come from my research. The Python implementation of the axis methods was developed with AI assistance. The portfolio refactoring, controlled benchmark, documentation and automated tests were also AI-assisted. The synthetic velocity benchmark starts at the map-analysis stage. It does not run FLASH or reconstruct the full radiative-transfer calculation.
+The physical questions, original N-body solver and simulation analysis come from my research.  The synthetic velocity benchmark starts at the map-analysis stage here and does not run FLASH or reconstruct the full radiative-transfer calculation.
