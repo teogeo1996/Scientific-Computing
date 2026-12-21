@@ -22,7 +22,7 @@ The raw simulation maps remain private. The runnable example below uses generate
 
 ![Known and recovered flow axes in a seeded demonstration](bipolar/example/figure.png)
 
-In the supplied run, the scan recovered the imposed direction to within 2° in the seven baseline maps. Adding a transverse velocity perturbation to snapshots 3 and 7 shifted the fitted axes by 20° and 12° from their respective inputs. Both still scored above 94% sign agreement. A large score alone cannot establish angular accuracy. These are constructed test cases, separate from the PhD simulation results.
+In the supplied run, the scan recovered the imposed direction to within 2° in the seven baseline maps. Adding a transverse velocity perturbation to snapshots 3 and 7 shifted the fitted axes by 20° and 12° from their respective inputs. Both still scored above 94% sign agreement. These are constructed test cases, separate from the PhD simulation results.
 
 ### Run the synthetic benchmark
 
